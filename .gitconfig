@@ -1,0 +1,80 @@
+[user]
+	name = 
+	email = 
+	signingkey =
+
+[github]
+	user =
+	email =
+	signingkey =
+
+[commit]
+ gpgsign = true
+
+[push]
+	default = current
+	followTags = false
+
+[pull]
+	rebase = false
+
+[core]
+	editor = nvim
+	filemode = false
+	excludesfile = /home/user/documents/config/git/ignore
+	autocrlf = input
+	eol = lf
+
+[color]
+	ui = auto
+
+[init]
+	defaultBranch = trunk
+
+[alias]
+	last = log -1 --stat
+	cp = cherry-pick
+	co = checkout
+	cl = clone
+	ci = commit
+	cis = commit -S
+	st = status -sb
+	br = branch
+	dc = diff --cached
+	dc = diff --stat
+	amend = commit --amend
+	who = shortlog -sne
+	oneline = log --pretty=oneline --abbrev-commit --graph
+	changes = diff --name-status
+	pretty = log --graph --pretty=format:'%C(red)%h%C(reset) -%C(yellow)%d%C(reset) %s %C(green)(%cd) %C(blue)<%an>%C(reset)' --abbrev-commit --date=relative
+	lg = pretty --all
+	list-tags = log --tags --simplify-by-decoration --pretty=\"format:%ai %d\"
+	unstage = reset HEAD --
+
+[diff]
+	external = difft
+
+[status]
+	submoduleSummary = true
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[rerere]
+	enabled = true
+
+[url "https://"]
+	insteadOf = git://
+	insteadOf = http://
+
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+
+[advice]
+	detachedHead = false
+
+[credential]
+	helper = /usr/lib/git-core/git-credential-libsecret

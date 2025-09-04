@@ -1,0 +1,91 @@
+format = """
+$os\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$cmd_duration\
+$golang\
+$nodejs\
+$php\
+$java\
+$character"""
+
+[directory]
+style = "bold blue"
+home_symbol = "~"
+read_only = "🔒 "
+format = '[$path]($style)[$read_only]($read_only_style) '
+
+[username]
+style_user = 'bold blue'
+style_root = 'black bold'
+format = '[$user]($style)'
+disabled = false
+show_always = true
+
+[hostname]
+ssh_only = false
+format = "@[$hostname](bold blue) "
+
+[os]
+disabled = false
+style = "bg:color_orange fg:color_fg0"
+
+[os.symbols]
+Arch = "󰣇 "
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+[git_branch]
+symbol = ""
+format = "[ $symbol $branch]($style)"
+style = "bright-black"
+
+[git_status]
+format = "[[( *$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)"
+style = "cyan"
+conflicted = "​"
+untracked = "​"
+modified = "​"
+staged = "​"
+renamed = "​"
+deleted = "​"
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "yellow"
+
+[golang]
+symbol = ""
+format = '[ $symbol ($version) ](#01acd8)'
+
+[php]
+symbol = ""
+format = '[ $symbol ($version) ](#7a86b8)'
+
+[nodejs]
+symbol = ""
+format = '[ $symbol ($version) ](#68a063)'
+
+[java]
+symbol = ""
+format = '[ $symbol ($version) ](#ED8B00)'
+
+[kubernetes]
+disabled = true
+
+[[kubernetes.contexts]]
+context_pattern = "*"
+user_pattern = "*"
+style = "#326CE5"
+context_alias = "siplec-culster"
+user_alias = "admin"
